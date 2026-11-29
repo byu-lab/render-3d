@@ -20,7 +20,7 @@ bpy.ops.object.delete(use_global=False)
 
 scene = bpy.context.scene
 scene.frame_start = 1
-scene.frame_end = 100
+scene.frame_end = 240
 scene.render.fps = 24
 
 # ---------------------------------------------------------------- helpers
@@ -315,7 +315,7 @@ def cam_pos(angle_deg, radius, height):
 cam.location = cam_pos(-16, 13.0, 2.6)
 cam.keyframe_insert(data_path="location", frame=1)
 cam.location = cam_pos(16, 11.5, 2.2)
-cam.keyframe_insert(data_path="location", frame=100)
+cam.keyframe_insert(data_path="location", frame=240)
 
 # ---------------------------------------------------------------- render settings (Cycles CPU)
 scene.render.engine = 'CYCLES'
