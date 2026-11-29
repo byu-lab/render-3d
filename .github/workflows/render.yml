@@ -1,0 +1,36 @@
+name: Render 3D
+
+# Render scene Blender di GitHub Actions (cloud, bukan di HP).
+# Jalan saat scene.py / render_frames.py berubah, atau manual dari tab Actions.
+on:
+  push:
+    paths:
+      - 'scene.py'
+      - 'render_frames.py'
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Download Blender 4.5.0
+        run: |
+          wget -q https://download.blender.org/release/Blender4.5/blender-4.5.0-linux-x64.tar.xz
+          tar -xf blender-4.5.0-linux-x64.tar.xz
+
+      - name: Build scene (.blend)
+        run: ./blender-4.5.0-linux-x64/blender -b --python scene.py
+
+      - name: Render 5 frame
+        run: ./blender-4.5.0-linux-x64/blender -b --python render_frames.py
+
+      - name: Upload hasil render
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames
+          path: frames/
+          if-no-files-found: error
