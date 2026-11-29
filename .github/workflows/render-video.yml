@@ -24,6 +24,9 @@ jobs:
       - name: Render 240 frame (10 detik)
         run: ./blender-4.5.0-linux-x64/blender -b --python render_video.py
 
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Encode MP4 (ffmpeg)
         run: |
           ffmpeg -y -framerate 24 -i frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 render-3d-10s.mp4
@@ -34,4 +37,11 @@ jobs:
         with:
           name: video-10s
           path: render-3d-10s.mp4
+          if-no-files-found: error
+
+      - name: Upload frames (cadangan)
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-240
+          path: frames/
           if-no-files-found: error
