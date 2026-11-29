@@ -4,11 +4,15 @@
 # Run: blender -b --python scene.py
 import bpy
 import math
+import os
 from mathutils import Vector
 
-OUT_DIR = "/home/hatch/workspace/render-3d-repo"
-BLEND_PATH = OUT_DIR + "/scene.blend"
-FRAME_PATH = OUT_DIR + "/frames/frame_####.png"
+# Path relatif terhadap folder script ini (repo root), supaya jalan
+# di komputer lokal maupun di GitHub Actions (bukan path absolut lokal).
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = BASE_DIR
+BLEND_PATH = os.path.join(OUT_DIR, "scene.blend")
+FRAME_PATH = os.path.join(OUT_DIR, "frames", "frame_####.png")
 
 # ---------------------------------------------------------------- clear
 bpy.ops.object.select_all(action='SELECT')
