@@ -1,0 +1,37 @@
+name: Render Video 10s
+
+# Render animasi 10 detik (240 frame @ 24fps) jadi MP4 di GitHub Actions.
+# Dijalankan manual dari tab Actions (workflow_dispatch) karena lama (~2 jam).
+on:
+  workflow_dispatch:
+
+jobs:
+  render-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Download Blender 4.5.0
+        run: |
+          wget -q https://download.blender.org/release/Blender4.5/blender-4.5.0-linux-x64.tar.xz
+          tar -xf blender-4.5.0-linux-x64.tar.xz
+
+      - name: Build scene (.blend)
+        run: ./blender-4.5.0-linux-x64/blender -b --python scene.py
+
+      - name: Render 240 frame (10 detik)
+        run: ./blender-4.5.0-linux-x64/blender -b --python render_video.py
+
+      - name: Encode MP4 (ffmpeg)
+        run: |
+          ffmpeg -y -framerate 24 -i frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 render-3d-10s.mp4
+          ls -lh render-3d-10s.mp4
+
+      - name: Upload video MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-10s
+          path: render-3d-10s.mp4
+          if-no-files-found: error
