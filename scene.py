@@ -244,7 +244,7 @@ shade_solid.thickness = 0.02
 
 # warm bulb light inside the shade
 lamp_data = bpy.data.lights.new("LampBulb", 'POINT')
-lamp_data.energy = 150
+lamp_data.energy = 200
 lamp_data.color = (1.0, 0.72, 0.42)
 lamp_obj = bpy.data.objects.new("LampBulb", lamp_data)
 scene.collection.objects.link(lamp_obj)
@@ -256,7 +256,7 @@ world.use_nodes = True
 scene.world = world
 nt = world.node_tree
 bg = nt.nodes["Background"]
-bg.inputs["Strength"].default_value = 2.0
+bg.inputs["Strength"].default_value = 2.5
 texcoord = nt.nodes.new("ShaderNodeTexCoord")
 mapping = nt.nodes.new("ShaderNodeMapping")
 mapping.inputs["Rotation"].default_value = (0, math.radians(90), 0)
@@ -285,11 +285,11 @@ def area_light(name, energy, color, size, location, target=(0, 1.0, 1.0)):
     point_at(obj, target)
     return obj
 
-area_light("KeyLight", 1500, (1.0, 0.82, 0.60), 3.5, (-5.0, -6.0, 5.5))
-area_light("FillLight", 600, (0.98, 0.95, 0.90), 2.5, (5.0, -5.0, 3.5))
-area_light("RimLight", 400, (1.0, 0.85, 0.65), 2.0, (2.0, 3.5, 6.0),
+area_light("KeyLight", 2000, (1.0, 0.82, 0.60), 3.5, (-5.0, -6.0, 5.5))
+area_light("FillLight", 900, (0.98, 0.95, 0.90), 2.5, (5.0, -5.0, 3.5))
+area_light("RimLight", 600, (1.0, 0.85, 0.65), 2.0, (2.0, 3.5, 6.0),
            target=(0, 1.5, 1.0))
-area_light("TopLight", 500, (1.0, 0.92, 0.80), 3.0, (0.0, 0.5, 7.0))
+area_light("TopLight", 750, (1.0, 0.92, 0.80), 3.0, (0.0, 0.5, 7.0))
 
 # ---------------------------------------------------------------- camera + slow orbit/dolly
 bpy.ops.object.empty_add(type='PLAIN_AXES', location=(0, 1.0, 1.0))
@@ -346,7 +346,7 @@ try:
     scene.view_settings.view_transform = 'AgX'
 except Exception:
     pass
-scene.view_settings.exposure = 1.2
+scene.view_settings.exposure = 1.8
 
 bpy.ops.wm.save_as_mainfile(filepath=BLEND_PATH)
 print("SCENE BUILT OK ->", BLEND_PATH)
