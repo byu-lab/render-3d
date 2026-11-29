@@ -20,8 +20,8 @@ bpy.ops.object.delete(use_global=False)
 
 scene = bpy.context.scene
 scene.frame_start = 1
-scene.frame_end = 240
-scene.render.fps = 24
+scene.frame_end = 300
+scene.render.fps = 30
 
 # ---------------------------------------------------------------- helpers
 def principled(name, color, metallic=0.0, roughness=0.5):
@@ -244,7 +244,7 @@ shade_solid.thickness = 0.02
 
 # warm bulb light inside the shade
 lamp_data = bpy.data.lights.new("LampBulb", 'POINT')
-lamp_data.energy = 45
+lamp_data.energy = 100
 lamp_data.color = (1.0, 0.72, 0.42)
 lamp_obj = bpy.data.objects.new("LampBulb", lamp_data)
 scene.collection.objects.link(lamp_obj)
@@ -256,7 +256,7 @@ world.use_nodes = True
 scene.world = world
 nt = world.node_tree
 bg = nt.nodes["Background"]
-bg.inputs["Strength"].default_value = 0.8
+bg.inputs["Strength"].default_value = 1.4
 texcoord = nt.nodes.new("ShaderNodeTexCoord")
 mapping = nt.nodes.new("ShaderNodeMapping")
 mapping.inputs["Rotation"].default_value = (0, math.radians(90), 0)
@@ -285,11 +285,11 @@ def area_light(name, energy, color, size, location, target=(0, 1.0, 1.0)):
     point_at(obj, target)
     return obj
 
-area_light("KeyLight", 450, (1.0, 0.82, 0.60), 3.5, (-5.0, -6.0, 5.5))
-area_light("FillLight", 150, (0.98, 0.95, 0.90), 2.5, (5.0, -5.0, 3.5))
-area_light("RimLight", 100, (1.0, 0.85, 0.65), 2.0, (2.0, 3.5, 6.0),
+area_light("KeyLight", 900, (1.0, 0.82, 0.60), 3.5, (-5.0, -6.0, 5.5))
+area_light("FillLight", 350, (0.98, 0.95, 0.90), 2.5, (5.0, -5.0, 3.5))
+area_light("RimLight", 250, (1.0, 0.85, 0.65), 2.0, (2.0, 3.5, 6.0),
            target=(0, 1.5, 1.0))
-area_light("TopLight", 120, (1.0, 0.92, 0.80), 3.0, (0.0, 0.5, 7.0))
+area_light("TopLight", 300, (1.0, 0.92, 0.80), 3.0, (0.0, 0.5, 7.0))
 
 # ---------------------------------------------------------------- camera + slow orbit/dolly
 bpy.ops.object.empty_add(type='PLAIN_AXES', location=(0, 1.0, 1.0))
@@ -299,7 +299,7 @@ target.name = "CamTarget"
 bpy.ops.object.camera_add(location=(-2.9, -10.1, 2.6))
 cam = bpy.context.object
 cam.name = "Camera"
-cam.data.lens = 45
+cam.data.lens = 35
 cam.data.clip_end = 100
 scene.camera = cam
 track = cam.constraints.new('TRACK_TO')
@@ -307,15 +307,16 @@ track.target = target
 track.track_axis = 'TRACK_NEGATIVE_Z'
 track.up_axis = 'UP_Y'
 
-# orbit: angle -16 deg -> +16 deg, radius 13.0 -> 11.5, height 2.6 -> 2.2
+# orbit: angle -16 deg -> +16 deg, radius 17.0 -> 15.0, height 2.8 -> 2.4
+# (radius lebih jauh + lensa lebih lebar supaya scene muat di frame vertikal 9:16)
 def cam_pos(angle_deg, radius, height):
     a = math.radians(angle_deg)
     return (radius * math.sin(a), -radius * math.cos(a), height)
 
-cam.location = cam_pos(-16, 13.0, 2.6)
+cam.location = cam_pos(-16, 17.0, 2.8)
 cam.keyframe_insert(data_path="location", frame=1)
-cam.location = cam_pos(16, 11.5, 2.2)
-cam.keyframe_insert(data_path="location", frame=240)
+cam.location = cam_pos(16, 15.0, 2.4)
+cam.keyframe_insert(data_path="location", frame=300)
 
 # ---------------------------------------------------------------- render settings (Cycles CPU)
 scene.render.engine = 'CYCLES'
@@ -335,8 +336,8 @@ scene.cycles.glossy_bounces = 4
 scene.cycles.transmission_bounces = 6
 scene.cycles.transparent_max_bounces = 4
 scene.cycles.volume_bounces = 0
-scene.render.resolution_x = 960
-scene.render.resolution_y = 540
+scene.render.resolution_x = 1080
+scene.render.resolution_y = 1920
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'PNG'
 scene.render.image_settings.compression = 15
@@ -345,6 +346,7 @@ try:
     scene.view_settings.view_transform = 'AgX'
 except Exception:
     pass
+scene.view_settings.exposure = 0.6
 
 bpy.ops.wm.save_as_mainfile(filepath=BLEND_PATH)
 print("SCENE BUILT OK ->", BLEND_PATH)
