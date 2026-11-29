@@ -155,8 +155,8 @@ floor.data.materials.append(wood_floor)
 cylinder("Rug", 3.2, 0.03, (0, 0.8, 0.015), rug_base, vertices=64)
 cylinder("RugCenter", 2.5, 0.035, (0, 0.8, 0.02), rug_center, vertices=64)
 
-# ---------------------------------------------------------------- back wall (warm cream)
-box("BackWall", (12, 0.15, 4.0), (0, 4.5, 2.0), wall_mat)
+# ---------------------------------------------------------------- back wall (warm cream, tall enough for vertical 9:16)
+box("BackWall", (12, 0.15, 6.0), (0, 4.5, 3.0), wall_mat)
 
 # ---------------------------------------------------------------- framed artwork on the wall (brass border + warm canvas)
 box("ArtFrameBrass", (1.7, 0.06, 1.2), (0, 4.40, 2.05), brass)
@@ -264,9 +264,9 @@ gradient = nt.nodes.new("ShaderNodeTexGradient")
 gradient.gradient_type = 'LINEAR'
 ramp = nt.nodes.new("ShaderNodeValToRGB")
 ramp.color_ramp.elements[0].position = 0.0
-ramp.color_ramp.elements[0].color = (0.03, 0.02, 0.015, 1.0)
+ramp.color_ramp.elements[0].color = (0.18, 0.14, 0.10, 1.0)
 ramp.color_ramp.elements[1].position = 1.0
-ramp.color_ramp.elements[1].color = (0.12, 0.09, 0.06, 1.0)
+ramp.color_ramp.elements[1].color = (0.45, 0.38, 0.28, 1.0)
 nt.links.new(texcoord.outputs["Generated"], mapping.inputs["Vector"])
 nt.links.new(mapping.outputs["Vector"], gradient.inputs["Vector"])
 nt.links.new(gradient.outputs["Color"], ramp.inputs["Fac"])
@@ -307,15 +307,15 @@ track.target = target
 track.track_axis = 'TRACK_NEGATIVE_Z'
 track.up_axis = 'UP_Y'
 
-# orbit: angle -16 deg -> +16 deg, radius 17.0 -> 15.0, height 2.8 -> 2.4
-# (radius lebih jauh + lensa lebih lebar supaya scene muat di frame vertikal 9:16)
+# orbit: angle -16 deg -> +16 deg, radius 13.0 -> 11.5, height 2.8 -> 2.4
+# (radius lebih dekat supaya scene mengisi frame vertikal 9:16)
 def cam_pos(angle_deg, radius, height):
     a = math.radians(angle_deg)
     return (radius * math.sin(a), -radius * math.cos(a), height)
 
-cam.location = cam_pos(-16, 17.0, 2.8)
+cam.location = cam_pos(-16, 13.0, 2.8)
 cam.keyframe_insert(data_path="location", frame=1)
-cam.location = cam_pos(16, 15.0, 2.4)
+cam.location = cam_pos(16, 11.5, 2.4)
 cam.keyframe_insert(data_path="location", frame=300)
 
 # ---------------------------------------------------------------- render settings (Cycles CPU)
