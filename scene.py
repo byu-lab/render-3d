@@ -1,5 +1,5 @@
-# scene.py — realistic cozy fancy interior lounge (warm, elegant, minimal neon/glow)
-# Tema: realistis, cozy, fancy. BUKAN cyberpunk, BUKAN nature.
+# scene.py — realistic fancy interior lounge (elegant, neutral, minimal neon/glow)
+# Tema: realistis, fancy. BUKAN cozy, BUKAN cyberpunk, BUKAN nature.
 # Blender 4.5, Cycles CPU. Builds the scene and saves scene.blend.
 # Run: blender -b --python scene.py
 import bpy
@@ -110,7 +110,7 @@ def cylinder(name, radius, depth, location, mat, vertices=32,
         obj.data.materials.append(mat)
     return obj
 
-# ---------------------------------------------------------------- materials (warm, realistic PBR)
+# ---------------------------------------------------------------- materials (neutral, realistic PBR)
 wood_floor = principled("WoodFloor", (0.32, 0.21, 0.11), roughness=0.55)
 add_noise_to(wood_floor, scale=(1.5, 8, 1), detail=2.0,
              col_a=(0.24, 0.15, 0.08), col_b=(0.38, 0.25, 0.13), bump=0.2)
@@ -155,10 +155,10 @@ floor.data.materials.append(wood_floor)
 cylinder("Rug", 3.2, 0.03, (0, 0.8, 0.015), rug_base, vertices=64)
 cylinder("RugCenter", 2.5, 0.035, (0, 0.8, 0.02), rug_center, vertices=64)
 
-# ---------------------------------------------------------------- back wall (warm cream, tall enough for vertical 9:16)
+# ---------------------------------------------------------------- back wall (neutral gray, tall enough for vertical 9:16)
 box("BackWall", (12, 0.15, 6.0), (0, 4.5, 3.0), wall_mat)
 
-# ---------------------------------------------------------------- framed artwork on the wall (brass border + warm canvas)
+# ---------------------------------------------------------------- framed artwork on the wall (brass border + neutral canvas)
 box("ArtFrameBrass", (1.7, 0.06, 1.2), (0, 4.40, 2.05), brass)
 box("ArtCanvas", (1.55, 0.05, 1.05), (0, 4.36, 2.05), art_canvas)
 
@@ -196,7 +196,7 @@ soft_box("BackCushionL", (1.3, 0.35, 0.85), (-0.75, 2.52, 1.05),
          sofa_fabric, bevel=0.08, rotation=(0.22, 0, 0))
 soft_box("BackCushionR", (1.3, 0.35, 0.85), (0.75, 2.52, 1.05),
          sofa_fabric, bevel=0.08, rotation=(0.22, 0, 0))
-# throw pillows (soft boxes, warm accent colors)
+# throw pillows (soft boxes, accent colors)
 soft_box("PillowTerra", (0.45, 0.18, 0.45), (-1.15, 2.42, 1.05),
          cushion_terra, bevel=0.06, rotation=(0.15, 0, 0.3))
 soft_box("PillowGold", (0.42, 0.18, 0.42), (1.2, 2.42, 1.03),
@@ -230,7 +230,7 @@ handle = bpy.context.object
 handle.name = "CupHandle"
 handle.data.materials.append(ceramic)
 
-# ---------------------------------------------------------------- floor lamp (brass, warm shade, open cone)
+# ---------------------------------------------------------------- floor lamp (brass, neutral shade, open cone)
 cylinder("LampBase", 0.18, 0.04, (-3.0, 1.2, 0.02), brass, vertices=32)
 cylinder("LampPole", 0.03, 1.6, (-3.0, 1.2, 0.84), brass, vertices=16)
 bpy.ops.mesh.primitive_cone_add(
@@ -242,7 +242,7 @@ shade.data.materials.append(curtain_mat)
 shade_solid = shade.modifiers.new(name="Solidify", type='SOLIDIFY')
 shade_solid.thickness = 0.02
 
-# warm bulb light inside the shade
+# bulb light inside the shade
 lamp_data = bpy.data.lights.new("LampBulb", 'POINT')
 lamp_data.energy = 150
 lamp_data.color = (1.0, 0.95, 0.85)
@@ -250,8 +250,8 @@ lamp_obj = bpy.data.objects.new("LampBulb", lamp_data)
 scene.collection.objects.link(lamp_obj)
 lamp_obj.location = (-3.0, 1.2, 1.70)
 
-# ---------------------------------------------------------------- world: warm cozy gradient (dark warm brown -> soft amber)
-world = bpy.data.worlds.new("WarmWorld")
+# ---------------------------------------------------------------- world: neutral gradient (gray -> light gray)
+world = bpy.data.worlds.new("NeutralWorld")
 world.use_nodes = True
 scene.world = world
 nt = world.node_tree
@@ -272,7 +272,7 @@ nt.links.new(mapping.outputs["Vector"], gradient.inputs["Vector"])
 nt.links.new(gradient.outputs["Color"], ramp.inputs["Fac"])
 nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
 
-# ---------------------------------------------------------------- warm soft lights (no neon, no harsh light)
+# ---------------------------------------------------------------- soft lights (no neon, no harsh light)
 def area_light(name, energy, color, size, location, target=(0, 1.0, 1.0)):
     data = bpy.data.lights.new(name, 'AREA')
     data.energy = energy
